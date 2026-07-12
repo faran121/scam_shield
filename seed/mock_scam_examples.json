@@ -1,0 +1,22 @@
+[
+  {"id":"bank_phish_1","input_type":"text","label":"likely_scam","content":"URGENT: Your bank account is locked. Verify your account now at secure-bank-review.example or access will be suspended.","pattern":"bank impersonation"},
+  {"id":"tax_threat_1","input_type":"text","label":"likely_scam","content":"Final notice from tax office. Pay today with prepaid card to avoid arrest.","pattern":"government impersonation"},
+  {"id":"grandparent_1","input_type":"text","label":"likely_scam","content":"Grandma I am in trouble and need you to wire money now. Please do not tell Mom.","pattern":"family distress"},
+  {"id":"romance_1","input_type":"text","label":"likely_scam","content":"I love you and want to visit, but my wallet is frozen. Can you send crypto for the ticket?","pattern":"romance scam"},
+  {"id":"package_1","input_type":"link","label":"likely_scam","content":"Delivery failed. Pay a small redelivery fee at parcel-update.example.","pattern":"delivery phishing"},
+  {"id":"crypto_1","input_type":"text","label":"likely_scam","content":"Guaranteed 30% weekly crypto returns. Deposit today and I will multiply it.","pattern":"investment scam"},
+  {"id":"tech_support_1","input_type":"text","label":"likely_scam","content":"Your computer is infected. Call this support number now and keep the window open.","pattern":"tech support"},
+  {"id":"gift_card_1","input_type":"text","label":"likely_scam","content":"Your manager needs Apple gift cards for a client. Scratch and send the codes urgently.","pattern":"gift card"},
+  {"id":"otp_1","input_type":"text","label":"likely_scam","content":"Send me the six digit code you just received so I can stop the fraud on your account.","pattern":"one-time code theft"},
+  {"id":"loan_1","input_type":"text","label":"likely_scam","content":"You are approved for a loan. Pay the insurance fee by wire transfer before release.","pattern":"advance fee"},
+  {"id":"job_1","input_type":"text","label":"likely_scam","content":"Remote job confirmed. Deposit this check and send part to the equipment vendor today.","pattern":"fake job"},
+  {"id":"charity_1","input_type":"text","label":"suspicious","content":"Please donate quickly to help storm victims through this short link.","pattern":"charity pressure"},
+  {"id":"benign_delivery_1","input_type":"text","label":"suspicious","content":"Your order is out for delivery today. Track it in the official app.","pattern":"benign delivery-like"},
+  {"id":"benign_bank_1","input_type":"text","label":"suspicious","content":"Your card was used at a grocery store. If this was not you, open your bank app or call the number on your card.","pattern":"benign fraud alert"},
+  {"id":"benign_2fa_1","input_type":"text","label":"suspicious","content":"Your two-factor code is 482901. Do not share it with anyone.","pattern":"benign otp"},
+  {"id":"ambiguous_link_1","input_type":"link","label":"suspicious","content":"Please review this document by tonight: docs-review.example/file","pattern":"ambiguous link"},
+  {"id":"ambiguous_call_1","input_type":"call_log","label":"suspicious","content":"Caller said they were from utilities and needed account details to avoid interruption.","pattern":"utility impersonation"},
+  {"id":"safe_appointment_1","input_type":"text","label":"safe","content":"Reminder: your dental appointment is Tuesday at 10 AM. Reply C to confirm or call the office number you already have.","pattern":"benign appointment"},
+  {"id":"safe_family_1","input_type":"text","label":"safe","content":"Can you bring soup when you come over later? No rush.","pattern":"benign family"},
+  {"id":"ambiguous_marketplace_1","input_type":"text","label":"suspicious","content":"I will pay extra if you ship the item today and use my courier link.","pattern":"marketplace scam"}
+]
