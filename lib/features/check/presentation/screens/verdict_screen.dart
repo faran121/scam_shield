@@ -6,6 +6,7 @@ import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../../core/widgets/visual_kit.dart';
 import '../../domain/entities/check_record.dart';
 import '../../domain/entities/reputation_signal.dart';
 import '../../domain/entities/scam_verdict.dart';
@@ -32,7 +33,12 @@ class VerdictScreen extends ConsumerWidget {
       body: verdict == null
           ? const _EmptyVerdict()
           : ListView(
-              padding: const EdgeInsets.all(AppSpacing.md),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                AppSpacing.sm,
+                AppSpacing.md,
+                AppSpacing.xl,
+              ),
               children: [
                 VerdictBanner(verdict: verdict),
                 const SizedBox(height: AppSpacing.md),
@@ -46,7 +52,12 @@ class VerdictScreen extends ConsumerWidget {
                   SectionCard(
                     child: _DetailBlock(
                       title: 'Scam type',
-                      children: [Text(verdict.scamType!)],
+                      children: [
+                        StatusPill(
+                          icon: Icons.category_outlined,
+                          label: verdict.scamType!,
+                        ),
+                      ],
                     ),
                   ),
                 const SizedBox(height: AppSpacing.md),
@@ -74,12 +85,26 @@ class VerdictScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                FilledButton.icon(
-                  onPressed: verdict.level == VerdictLevel.likelyScam
-                      ? () => context.go(AppRoutes.report)
-                      : null,
-                  icon: const Icon(Icons.description_outlined),
-                  label: const Text('Draft report'),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => context.go(AppRoutes.home),
+                        icon: const Icon(Icons.add_circle_outline),
+                        label: const Text('New check'),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: verdict.level == VerdictLevel.likelyScam
+                            ? () => context.go(AppRoutes.report)
+                            : null,
+                        icon: const Icon(Icons.description_outlined),
+                        label: const Text('Draft report'),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -97,7 +122,12 @@ class RecentChecksPreview extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Recent checks', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Recent checks',
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+          ),
           const SizedBox(height: AppSpacing.sm),
           if (checks.isEmpty)
             const Text('Your checked items will appear here on this device.')
@@ -127,7 +157,12 @@ class _InputSummary extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Checked item', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Checked item',
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+          ),
           const SizedBox(height: AppSpacing.sm),
           Text(record.inputSummary),
         ],
@@ -149,7 +184,9 @@ class _ReputationPanel extends StatelessWidget {
         children: [
           Text(
             'Reputation signals',
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: AppSpacing.sm),
           for (final signal in signals)
@@ -180,7 +217,12 @@ class _DetailBlock extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+        ),
         const SizedBox(height: AppSpacing.sm),
         ...children,
       ],

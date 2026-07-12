@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../../core/widgets/visual_kit.dart';
 import '../../domain/entities/guardian_alert.dart';
 import '../../domain/entities/guardian_link.dart';
 import '../controllers/guardian_controller.dart';
@@ -41,20 +42,22 @@ class _GuardianScreenState extends ConsumerState<GuardianScreen> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.sm,
+          AppSpacing.md,
+          AppSpacing.xl,
+        ),
         children: [
-          Text(
-            'Family Guardian mode',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
+          const ScreenHero(
+            icon: Icons.family_restroom,
+            title: 'Family Guardian',
+            body:
+                'Set up consent-based alerts for someone you protect. By default, guardians see summary-only safety alerts.',
           ),
-          const SizedBox(height: AppSpacing.sm),
-          const Text(
-            'Guardian links require consent. By default, alerts share a short safety summary only.',
-          ),
-          const SizedBox(height: AppSpacing.md),
+          const SizedBox(height: AppSpacing.lg),
           SectionCard(
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -124,10 +127,16 @@ class _LinksPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SectionCard(
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Linked family', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            'Linked family',
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+          ),
           const SizedBox(height: AppSpacing.sm),
           if (links.isEmpty)
             const Text('No Guardian invitations yet.')
@@ -155,12 +164,15 @@ class _AlertsPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SectionCard(
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Guardian dashboard',
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
           ),
           const SizedBox(height: AppSpacing.sm),
           if (alerts.isEmpty)

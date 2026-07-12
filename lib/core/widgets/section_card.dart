@@ -13,9 +13,17 @@ class SectionCard extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: cs.surfaceContainerLow,
+        color: cs.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(AppRadius.md),
         border: Border.all(color: cs.outlineVariant),
+        boxShadow: [
+          if (cs.brightness == Brightness.light)
+            BoxShadow(
+              color: cs.shadow.withAlpha(10),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
+            ),
+        ],
       ),
       child: Padding(
         padding: padding ?? const EdgeInsets.all(AppSpacing.md),

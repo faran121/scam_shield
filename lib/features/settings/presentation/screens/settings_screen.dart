@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
+import '../../../../core/widgets/section_card.dart';
+import '../../../../core/widgets/visual_kit.dart';
 import '../../../check/presentation/controllers/check_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -21,24 +23,45 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.md,
+          AppSpacing.sm,
+          AppSpacing.md,
+          AppSpacing.xl,
+        ),
         children: [
-          SwitchListTile(
-            title: const Text('Large text'),
-            value: ref.watch(largeTextProvider),
-            onChanged: (value) =>
-                ref.read(largeTextProvider.notifier).state = value,
+          const ScreenHero(
+            icon: Icons.tune_outlined,
+            title: 'Settings',
+            body:
+                'Accessibility, privacy controls, subscriptions, and safety education.',
           ),
-          SwitchListTile(
-            title: const Text('High contrast'),
-            value: ref.watch(highContrastProvider),
-            onChanged: (value) =>
-                ref.read(highContrastProvider.notifier).state = value,
+          const SizedBox(height: AppSpacing.lg),
+          SectionCard(
+            child: Column(
+              children: [
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Large text'),
+                  value: ref.watch(largeTextProvider),
+                  onChanged: (value) =>
+                      ref.read(largeTextProvider.notifier).state = value,
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('High contrast'),
+                  value: ref.watch(highContrastProvider),
+                  onChanged: (value) =>
+                      ref.read(highContrastProvider.notifier).state = value,
+                ),
+              ],
+            ),
           ),
-          ListTile(
-            leading: const Icon(Icons.delete_outline),
-            title: const Text('Delete check history'),
-            subtitle: const Text('Deletes local mock check records now.'),
+          const SizedBox(height: AppSpacing.md),
+          IconTile(
+            icon: Icons.delete_outline,
+            title: 'Delete check history',
+            subtitle: 'Deletes local mock check records now.',
             onTap: () async {
               final confirmed = await showDialog<bool>(
                 context: context,
@@ -68,18 +91,18 @@ class SettingsScreen extends ConsumerWidget {
               }
             },
           ),
-          ListTile(
-            leading: const Icon(Icons.workspace_premium_outlined),
-            title: const Text('Subscription'),
-            subtitle: const Text('Free, Pro, and Family plan controls.'),
+          const SizedBox(height: AppSpacing.md),
+          IconTile(
+            icon: Icons.workspace_premium_outlined,
+            title: 'Subscription',
+            subtitle: 'Free, Pro, and Family plan controls.',
             onTap: () => context.go(AppRoutes.paywall),
           ),
-          ListTile(
-            leading: const Icon(Icons.campaign_outlined),
-            title: const Text('Awareness feed'),
-            subtitle: const Text(
-              'Trending scam patterns from aggregated reports.',
-            ),
+          const SizedBox(height: AppSpacing.md),
+          IconTile(
+            icon: Icons.campaign_outlined,
+            title: 'Awareness feed',
+            subtitle: 'Trending scam patterns from aggregated reports.',
             onTap: () => context.go(AppRoutes.awareness),
           ),
         ],

@@ -31,35 +31,62 @@ class VerdictBanner extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: color.withAlpha(cs.brightness == Brightness.dark ? 46 : 28),
+        color: color.withAlpha(cs.brightness == Brightness.dark ? 55 : 34),
         borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: color),
+        border: Border.all(color: color.withAlpha(170)),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Row(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: color, size: 34),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
+            Row(
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: color,
+                    borderRadius: BorderRadius.circular(AppRadius.md),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.sm),
+                    child: Icon(icon, color: Colors.white, size: 26),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Text(
                     label,
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w800,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w900,
+                      height: 1.05,
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${(verdict.confidence * 100).round()}% confidence',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: cs.mutedSurface(150),
-                    ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              children: [
+                Text(
+                  '${(verdict.confidence * 100).round()}% confidence',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
                   ),
-                ],
-              ),
+                ),
+                const Spacer(),
+                Text(
+                  'Guidance, not a guarantee',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: cs.mutedSurface(160),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              verdict.explanation,
+              style: Theme.of(context).textTheme.bodyLarge,
             ),
           ],
         ),

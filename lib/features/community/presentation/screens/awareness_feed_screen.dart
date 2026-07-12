@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../../core/widgets/visual_kit.dart';
 import '../controllers/awareness_controller.dart';
 
 class AwarenessFeedScreen extends ConsumerWidget {
@@ -27,20 +28,37 @@ class AwarenessFeedScreen extends ConsumerWidget {
         error: (_, _) =>
             const Center(child: Text('Could not load awareness feed.')),
         data: (items) => ListView.separated(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.md,
+            AppSpacing.xl,
+          ),
           itemCount: items.length + 1,
           separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
           itemBuilder: (context, index) {
             if (index == 0) {
-              return FilledButton.icon(
-                onPressed: () => ref
-                    .read(awarenessControllerProvider.notifier)
-                    .reportPattern(
-                      pattern: 'New lookalike support message',
-                      scamType: 'Tech support scam',
-                    ),
-                icon: const Icon(Icons.flag_outlined),
-                label: const Text('Add anonymized mock report'),
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const ScreenHero(
+                    icon: Icons.campaign_outlined,
+                    title: 'Trending scams',
+                    body:
+                        'Aggregated patterns from community reports. No individual reporter details are shown.',
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  FilledButton.icon(
+                    onPressed: () => ref
+                        .read(awarenessControllerProvider.notifier)
+                        .reportPattern(
+                          pattern: 'New lookalike support message',
+                          scamType: 'Tech support scam',
+                        ),
+                    icon: const Icon(Icons.flag_outlined),
+                    label: const Text('Add anonymized mock report'),
+                  ),
+                ],
               );
             }
             final item = items[index - 1];
@@ -50,10 +68,15 @@ class AwarenessFeedScreen extends ConsumerWidget {
                 children: [
                   Text(
                     item.title,
-                    style: Theme.of(context).textTheme.titleMedium,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.xs),
-                  Text('${item.scamType} · ${item.reportCount} reports'),
+                  StatusPill(
+                    icon: Icons.trending_up,
+                    label: '${item.scamType} · ${item.reportCount} reports',
+                  ),
                   const SizedBox(height: AppSpacing.sm),
                   Text(item.summary),
                   const SizedBox(height: AppSpacing.sm),

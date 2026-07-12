@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../../core/widgets/visual_kit.dart';
 import '../../../../services/billing/billing_service.dart';
 import '../controllers/paywall_controller.dart';
 
@@ -28,15 +29,20 @@ class PaywallScreen extends ConsumerWidget {
         error: (_, _) =>
             const Center(child: Text('Could not load subscriptions.')),
         data: (data) => ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.md,
+            AppSpacing.xl,
+          ),
           children: [
-            Text(
-              'Choose your protection',
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
+            const ScreenHero(
+              icon: Icons.workspace_premium_outlined,
+              title: 'Protection plans',
+              body:
+                  'Manual checks stay free. Upgrade for automatic protection and family coverage.',
             ),
-            const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.lg),
             for (final tier in SubscriptionTier.values)
               Padding(
                 padding: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -96,6 +102,7 @@ class _TierCard extends StatelessWidget {
       SubscriptionTier.family => '~\$9.99/mo',
     };
     return SectionCard(
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -104,7 +111,9 @@ class _TierCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   tier.label,
-                  style: Theme.of(context).textTheme.titleLarge,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
                 ),
               ),
               if (selected) const Icon(Icons.check_circle_outline),

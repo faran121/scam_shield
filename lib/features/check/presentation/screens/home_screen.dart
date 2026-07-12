@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../../../core/widgets/visual_kit.dart';
 import '../../domain/entities/check_input.dart';
 import '../controllers/check_controller.dart';
 import 'verdict_screen.dart';
@@ -62,25 +63,45 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ),
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.md,
+            AppSpacing.xl,
+          ),
           children: [
-            Text(
-              'Check something suspicious',
-              style: Theme.of(
-                context,
-              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(
-              'Paste a text, link, phone number, or call note. Scam Shield gives cautious guidance in plain language.',
-              style: Theme.of(context).textTheme.bodyLarge,
+            ScreenHero(
+              icon: Icons.radar_outlined,
+              title: 'Check before you act',
+              body:
+                  'Paste the message, link, phone number, or call notes. Scam Shield reads for pressure, impersonation, and unsafe payment patterns.',
+              trailing: Wrap(
+                spacing: AppSpacing.sm,
+                runSpacing: AppSpacing.sm,
+                children: const [
+                  StatusPill(icon: Icons.lock_outline, label: 'No app secrets'),
+                  StatusPill(
+                    icon: Icons.verified_user_outlined,
+                    label: 'Cautious by default',
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: AppSpacing.lg),
             SectionCard(
+              padding: const EdgeInsets.all(AppSpacing.lg),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  Text(
+                    'What are you checking?',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w900,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                   SegmentedButton<CheckInputType>(
+                    showSelectedIcon: false,
                     segments: const [
                       ButtonSegment(
                         value: CheckInputType.text,
@@ -115,8 +136,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     maxLines: 9,
                     textInputAction: TextInputAction.newline,
                     decoration: const InputDecoration(
-                      labelText: 'Suspicious content',
-                      hintText: 'Paste message, link, or call notes',
+                      labelText: 'Paste content to inspect',
+                      hintText: 'Message, link, phone number, or call notes',
                     ),
                   ),
                   const SizedBox(height: AppSpacing.md),
@@ -125,7 +146,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ? null
                         : () => ref
                               .read(checkControllerProvider.notifier)
-                              .analyzeText(_controller.text),
+                              .analyze(_controller.text),
                     icon: state.isLoading
                         ? const SizedBox.square(
                             dimension: 18,
@@ -147,13 +168,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               ),
             ),
             const SizedBox(height: AppSpacing.lg),
-            Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
+            Text(
+              'Fast paths',
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            GridView.count(
+              crossAxisCount: MediaQuery.sizeOf(context).width > 520 ? 4 : 2,
+              crossAxisSpacing: AppSpacing.sm,
+              mainAxisSpacing: AppSpacing.sm,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              childAspectRatio: 1.35,
               children: [
-                _QuickAction(
+                _QuickTile(
                   icon: Icons.link,
-                  label: 'Check link',
+                  label: 'Link',
+                  detail: 'Lookalike URL',
                   onTap: () {
                     ref
                         .read(checkControllerProvider.notifier)
@@ -161,9 +194,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     _controller.text = 'https://bank-secure-login.example';
                   },
                 ),
-                _QuickAction(
+                _QuickTile(
                   icon: Icons.phone_callback_outlined,
-                  label: 'Log a call',
+                  label: 'Call',
+                  detail: 'Urgent caller',
                   onTap: () {
                     ref
                         .read(checkControllerProvider.notifier)
@@ -172,9 +206,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         'Caller said my grandson was in trouble and needed a wire transfer urgently.';
                   },
                 ),
-                _QuickAction(
+                _QuickTile(
                   icon: Icons.pin_outlined,
-                  label: 'Check phone',
+                  label: 'Phone',
+                  detail: 'Reputation',
                   onTap: () {
                     ref
                         .read(checkControllerProvider.notifier)
@@ -182,9 +217,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     _controller.text = '+1 555 010 0000';
                   },
                 ),
-                _QuickAction(
+                _QuickTile(
                   icon: Icons.family_restroom,
                   label: 'Guardian',
+                  detail: 'Family alerts',
                   onTap: () => context.go(AppRoutes.guardian),
                 ),
               ],
@@ -198,23 +234,56 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 }
 
-class _QuickAction extends StatelessWidget {
-  const _QuickAction({
+class _QuickTile extends StatelessWidget {
+  const _QuickTile({
     required this.icon,
     required this.label,
+    required this.detail,
     required this.onTap,
   });
 
   final IconData icon;
   final String label;
+  final String detail;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ActionChip(
-      avatar: Icon(icon, size: 18),
-      label: Text(label),
-      onPressed: onTap,
+    final cs = Theme.of(context).colorScheme;
+    return Material(
+      color: cs.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        side: BorderSide(color: cs.outlineVariant),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppRadius.md),
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: cs.primary),
+              const Spacer(),
+              Text(
+                label,
+                style: Theme.of(
+                  context,
+                ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+              ),
+              Text(
+                detail,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: cs.mutedSurface(155)),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
+import '../../../../core/widgets/section_card.dart';
+import '../../../../core/widgets/visual_kit.dart';
 import '../../../check/presentation/controllers/check_controller.dart';
 import '../../domain/entities/report_draft.dart';
 import '../controllers/report_controller.dart';
@@ -54,6 +56,13 @@ class _ReportReviewScreenState extends ConsumerState<ReportReviewScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  const ScreenHero(
+                    icon: Icons.edit_document,
+                    title: 'Review before sending',
+                    body:
+                        'Scam Shield drafts the report. You edit it, copy it, and decide where to send it.',
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                   SegmentedButton<ReportTarget>(
                     segments: [
                       for (final target in ReportTarget.values)
@@ -86,14 +95,21 @@ class _ReportReviewScreenState extends ConsumerState<ReportReviewScreen> {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Expanded(
-                    child: TextField(
-                      controller: _textController,
-                      minLines: null,
-                      maxLines: null,
-                      expands: true,
-                      decoration: const InputDecoration(
-                        labelText: 'Editable report',
-                        alignLabelWithHint: true,
+                    child: SectionCard(
+                      padding: const EdgeInsets.all(AppSpacing.sm),
+                      child: TextField(
+                        controller: _textController,
+                        minLines: null,
+                        maxLines: null,
+                        expands: true,
+                        decoration: const InputDecoration(
+                          labelText: 'Editable report',
+                          alignLabelWithHint: true,
+                          border: InputBorder.none,
+                          enabledBorder: InputBorder.none,
+                          focusedBorder: InputBorder.none,
+                          filled: false,
+                        ),
                       ),
                     ),
                   ),

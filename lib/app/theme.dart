@@ -20,16 +20,17 @@ abstract final class AppSpacing {
   static const md = 16.0;
   static const lg = 24.0;
   static const xl = 32.0;
+  static const xxl = 44.0;
 }
 
 abstract final class AppRadius {
-  static const sm = 8.0;
-  static const md = 12.0;
-  static const lg = 18.0;
+  static const sm = 6.0;
+  static const md = 8.0;
+  static const lg = 8.0;
 }
 
 abstract final class ScamShieldTheme {
-  static const _seed = Color(0xFF236A68);
+  static const _seed = Color(0xFF0F766E);
 
   static ThemeData light({bool highContrast = false}) =>
       _theme(Brightness.light, highContrast: highContrast);
@@ -40,23 +41,23 @@ abstract final class ScamShieldTheme {
     final scheme =
         ColorScheme.fromSeed(seedColor: _seed, brightness: brightness).copyWith(
           primary: brightness == Brightness.light
-              ? const Color(0xFF1E6865)
-              : const Color(0xFF83D8D1),
+              ? const Color(0xFF0F766E)
+              : const Color(0xFF8EE6DC),
           secondary: brightness == Brightness.light
-              ? const Color(0xFF8B4D2C)
-              : const Color(0xFFFFC0A1),
+              ? const Color(0xFFC05621)
+              : const Color(0xFFFFB38D),
           tertiary: brightness == Brightness.light
-              ? const Color(0xFF5D5FA7)
-              : const Color(0xFFC7C8FF),
+              ? const Color(0xFF4F46E5)
+              : const Color(0xFFC7D2FE),
           surface: brightness == Brightness.light
               ? highContrast
                     ? Colors.white
-                    : const Color(0xFFF8FAF8)
+                    : const Color(0xFFF4F7F5)
               : highContrast
               ? Colors.black
-              : const Color(0xFF101615),
+              : const Color(0xFF111513),
           onSurface: brightness == Brightness.light
-              ? const Color(0xFF101817)
+              ? const Color(0xFF111827)
               : const Color(0xFFEAF2EF),
           outline: brightness == Brightness.light
               ? highContrast
@@ -66,8 +67,11 @@ abstract final class ScamShieldTheme {
               ? const Color(0xFFEAF2EF)
               : const Color(0xFF92A9A5),
           outlineVariant: brightness == Brightness.light
-              ? const Color(0xFFCAD8D4)
-              : const Color(0xFF3C4B48),
+              ? const Color(0xFFD8E2DE)
+              : const Color(0xFF33413D),
+          error: brightness == Brightness.light
+              ? const Color(0xFFB42318)
+              : const Color(0xFFFFB4A8),
         );
 
     final base = ThemeData(
@@ -82,9 +86,21 @@ abstract final class ScamShieldTheme {
         bodyColor: scheme.onSurface,
         displayColor: scheme.onSurface,
       ),
+      appBarTheme: AppBarTheme(
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        centerTitle: false,
+        titleTextStyle: TextStyle(
+          color: scheme.onSurface,
+          fontSize: 18,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
       cardTheme: CardThemeData(
         elevation: 0,
-        color: scheme.surfaceContainerLow,
+        color: scheme.surfaceContainerLowest,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           side: BorderSide(color: scheme.outlineVariant),
@@ -92,7 +108,7 @@ abstract final class ScamShieldTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: scheme.surfaceContainerHighest,
+        fillColor: scheme.surfaceContainerLowest,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
           borderSide: BorderSide(color: scheme.outlineVariant),
@@ -113,6 +129,21 @@ abstract final class ScamShieldTheme {
             borderRadius: BorderRadius.circular(AppRadius.md),
           ),
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+          ),
+          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          side: BorderSide(color: scheme.outlineVariant),
         ),
       ),
     );
