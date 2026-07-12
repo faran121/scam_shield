@@ -7,4 +7,5 @@ import '../entities/check_input.dart';
 abstract interface class CheckRepository {
   Future<Either<Failure, CheckRecord>> analyze(CheckInput input);
   Future<Either<Failure, List<CheckRecord>>> recentChecks();
+  Future<Either<Failure, Unit>> deleteHistory();
 }

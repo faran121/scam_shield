@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
+import '../../../check/presentation/controllers/check_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -34,10 +35,38 @@ class SettingsScreen extends ConsumerWidget {
             onChanged: (value) =>
                 ref.read(highContrastProvider.notifier).state = value,
           ),
-          const ListTile(
-            leading: Icon(Icons.delete_outline),
-            title: Text('Delete check history'),
-            subtitle: Text('Wired in Phase 8 with backend deletion.'),
+          ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: const Text('Delete check history'),
+            subtitle: const Text('Deletes local mock check records now.'),
+            onTap: () async {
+              final confirmed = await showDialog<bool>(
+                context: context,
+                builder: (context) => AlertDialog(
+                  title: const Text('Delete check history?'),
+                  content: const Text(
+                    'This removes the check records stored in this mock build. Production deletion will also call the backend deletion endpoint.',
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(false),
+                      child: const Text('Cancel'),
+                    ),
+                    FilledButton(
+                      onPressed: () => Navigator.of(context).pop(true),
+                      child: const Text('Delete'),
+                    ),
+                  ],
+                ),
+              );
+              if (confirmed != true) return;
+              await ref.read(checkControllerProvider.notifier).deleteHistory();
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Check history deleted.')),
+                );
+              }
+            },
           ),
           ListTile(
             leading: const Icon(Icons.workspace_premium_outlined),

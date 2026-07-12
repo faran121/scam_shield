@@ -13,19 +13,31 @@ class ScamShieldApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ErrorWidget.builder = (details) => AppErrorWidget(error: details);
+    final highContrast = ref.watch(highContrastProvider);
+    final largeText = ref.watch(largeTextProvider);
 
     return MaterialApp.router(
       title: 'Scam Shield',
       scaffoldMessengerKey: _scaffoldMessengerKey,
       debugShowCheckedModeBanner: false,
-      theme: ScamShieldTheme.light(),
-      darkTheme: ScamShieldTheme.dark(),
+      theme: ScamShieldTheme.light(highContrast: highContrast),
+      darkTheme: ScamShieldTheme.dark(highContrast: highContrast),
       themeMode: ref.watch(themeModeProvider),
       routerConfig: ref.watch(routerProvider),
-      builder: (context, child) => ColoredBox(
-        color: Theme.of(context).colorScheme.surface,
-        child: child ?? const SizedBox.shrink(),
-      ),
+      builder: (context, child) {
+        final mediaQuery = MediaQuery.of(context);
+        return MediaQuery(
+          data: mediaQuery.copyWith(
+            textScaler: largeText
+                ? const TextScaler.linear(1.16)
+                : mediaQuery.textScaler,
+          ),
+          child: ColoredBox(
+            color: Theme.of(context).colorScheme.surface,
+            child: child ?? const SizedBox.shrink(),
+          ),
+        );
+      },
     );
   }
 }

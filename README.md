@@ -18,6 +18,8 @@ flutter pub get
 dart format .
 flutter analyze
 flutter test
+flutter build apk --debug
+bash scripts/security_audit.sh
 ```
 
 ## Phase 1
@@ -37,3 +39,10 @@ The Supabase Edge Function scaffold lives at `supabase/functions/analyze-content
 
 - Phase 6: Protection status now has interactive setup state, Android SMS/call-screening stubs, and iOS SMS Filter / Call Directory source scaffolds. See `docs/platform-protection.md`.
 - Phase 7: Community awareness feed, anonymized mock reports, and Free/Pro/Family monetization plumbing are mock-backed. Live RevenueCat keys are not stored in the app.
+
+## Phase 8
+
+- Check history deletion is wired through the clean architecture layers.
+- Large-text and high-contrast settings now affect app rendering.
+- CI runs format, analyze, tests, Android debug build, and the local security audit.
+- `scripts/security_audit.sh` checks that server-only secret markers do not appear in client-side source and runs gitleaks/osv/actionlint when available.

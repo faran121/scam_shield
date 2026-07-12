@@ -18,3 +18,15 @@ jobs:
       - run: dart format --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test
+      - run: flutter build apk --debug
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v3
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: bash scripts/security_audit.sh

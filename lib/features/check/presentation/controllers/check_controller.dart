@@ -3,10 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/repositories/mock_check_repository.dart';
 import '../../domain/entities/check_input.dart';
 import '../../domain/usecases/analyze_content.dart';
+import '../../domain/usecases/delete_check_history.dart';
 import 'check_state.dart';
 
 final analyzeContentProvider = Provider<AnalyzeContent>(
   (ref) => AnalyzeContent(ref.watch(checkRepositoryProvider)),
+);
+
+final deleteCheckHistoryProvider = Provider<DeleteCheckHistory>(
+  (ref) => DeleteCheckHistory(ref.watch(checkRepositoryProvider)),
 );
 
 final checkControllerProvider =
@@ -42,5 +47,17 @@ class CheckController extends AsyncNotifier<CheckState> {
   Future<void> analyzeText(String content) async {
     selectInputType(CheckInputType.text);
     await analyze(content);
+  }
+
+  Future<void> deleteHistory() async {
+    final previous = state.value ?? const CheckState.initial();
+    state = const AsyncValue.loading();
+    final result = await ref.read(deleteCheckHistoryProvider)();
+    state = result.fold(
+      (failure) => AsyncValue.error(failure.message, StackTrace.current),
+      (_) => AsyncValue.data(
+        previous.copyWith(recentChecks: const [], clearCurrent: true),
+      ),
+    );
   }
 }

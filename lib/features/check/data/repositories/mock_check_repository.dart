@@ -55,6 +55,12 @@ class MockCheckRepository implements CheckRepository {
     return Right(List.unmodifiable(_history));
   }
 
+  @override
+  Future<Either<Failure, Unit>> deleteHistory() async {
+    _history.clear();
+    return const Right(unit);
+  }
+
   Future<ReputationSignal?> _linkSignal(CheckInput input) async {
     if (input.type != CheckInputType.link && !_containsLink(input.content)) {
       return null;

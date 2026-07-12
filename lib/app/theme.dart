@@ -31,10 +31,12 @@ abstract final class AppRadius {
 abstract final class ScamShieldTheme {
   static const _seed = Color(0xFF236A68);
 
-  static ThemeData light() => _theme(Brightness.light);
-  static ThemeData dark() => _theme(Brightness.dark);
+  static ThemeData light({bool highContrast = false}) =>
+      _theme(Brightness.light, highContrast: highContrast);
+  static ThemeData dark({bool highContrast = false}) =>
+      _theme(Brightness.dark, highContrast: highContrast);
 
-  static ThemeData _theme(Brightness brightness) {
+  static ThemeData _theme(Brightness brightness, {required bool highContrast}) {
     final scheme =
         ColorScheme.fromSeed(seedColor: _seed, brightness: brightness).copyWith(
           primary: brightness == Brightness.light
@@ -47,13 +49,21 @@ abstract final class ScamShieldTheme {
               ? const Color(0xFF5D5FA7)
               : const Color(0xFFC7C8FF),
           surface: brightness == Brightness.light
-              ? const Color(0xFFF8FAF8)
+              ? highContrast
+                    ? Colors.white
+                    : const Color(0xFFF8FAF8)
+              : highContrast
+              ? Colors.black
               : const Color(0xFF101615),
           onSurface: brightness == Brightness.light
               ? const Color(0xFF101817)
               : const Color(0xFFEAF2EF),
           outline: brightness == Brightness.light
-              ? const Color(0xFF667A76)
+              ? highContrast
+                    ? const Color(0xFF1F3431)
+                    : const Color(0xFF667A76)
+              : highContrast
+              ? const Color(0xFFEAF2EF)
               : const Color(0xFF92A9A5),
           outlineVariant: brightness == Brightness.light
               ? const Color(0xFFCAD8D4)
