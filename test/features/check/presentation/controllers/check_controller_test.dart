@@ -14,6 +14,6 @@ void main() {
 
     final state = container.read(checkControllerProvider);
     expect(state.hasValue, isTrue);
-    expect(state.value?.level, VerdictLevel.likelyScam);
+    expect(state.value?.currentCheck?.verdict.level, VerdictLevel.likelyScam);
   });
 }

@@ -1,8 +1,8 @@
 import 'package:fpdart/fpdart.dart';
 
 import '../../../../core/errors/failure.dart';
+import '../entities/check_record.dart';
 import '../entities/check_input.dart';
-import '../entities/scam_verdict.dart';
 import '../repositories/check_repository.dart';
 
 class AnalyzeContent {
@@ -10,7 +10,7 @@ class AnalyzeContent {
 
   final CheckRepository _repository;
 
-  Future<Either<Failure, ScamVerdict>> call(CheckInput input) {
+  Future<Either<Failure, CheckRecord>> call(CheckInput input) {
     return _repository.analyze(input);
   }
 }

@@ -6,6 +6,8 @@ import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../domain/entities/check_record.dart';
+import '../../domain/entities/reputation_signal.dart';
 import '../../domain/entities/scam_verdict.dart';
 import '../controllers/check_controller.dart';
 import '../widgets/verdict_banner.dart';
@@ -15,7 +17,8 @@ class VerdictScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final verdict = ref.watch(checkControllerProvider).value;
+    final record = ref.watch(checkControllerProvider).value?.currentCheck;
+    final verdict = record?.verdict;
 
     return Scaffold(
       appBar: AppBar(
@@ -32,6 +35,12 @@ class VerdictScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(AppSpacing.md),
               children: [
                 VerdictBanner(verdict: verdict),
+                const SizedBox(height: AppSpacing.md),
+                _InputSummary(record: record!),
+                if (record.reputationSignals.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  _ReputationPanel(signals: record.reputationSignals),
+                ],
                 const SizedBox(height: AppSpacing.md),
                 if (verdict.scamType != null)
                   SectionCard(
@@ -83,22 +92,76 @@ class RecentChecksPreview extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final verdict = ref.watch(checkControllerProvider).value;
+    final checks = ref.watch(checkControllerProvider).value?.recentChecks ?? [];
     return SectionCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('Recent checks', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: AppSpacing.sm),
-          if (verdict == null)
+          if (checks.isEmpty)
             const Text('Your checked items will appear here on this device.')
           else
+            for (final check in checks.take(3))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.shield_outlined),
+                title: Text(check.verdict.scamType ?? 'Cautious guidance'),
+                subtitle: Text(check.inputSummary),
+                onTap: () => context.go(AppRoutes.verdict),
+              ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InputSummary extends StatelessWidget {
+  const _InputSummary({required this.record});
+
+  final CheckRecord record;
+
+  @override
+  Widget build(BuildContext context) {
+    return SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Checked item', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: AppSpacing.sm),
+          Text(record.inputSummary),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReputationPanel extends StatelessWidget {
+  const _ReputationPanel({required this.signals});
+
+  final List<ReputationSignal> signals;
+
+  @override
+  Widget build(BuildContext context) {
+    return SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Reputation signals',
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          for (final signal in signals)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.shield_outlined),
-              title: Text(verdict.scamType ?? 'Cautious guidance'),
-              subtitle: Text(verdict.explanation),
-              onTap: () => context.go(AppRoutes.verdict),
+              leading: Icon(
+                signal.kind == ReputationKind.link
+                    ? Icons.link
+                    : Icons.phone_outlined,
+              ),
+              title: Text(signal.summary),
+              subtitle: Text(signal.signals.join('\n')),
             ),
         ],
       ),

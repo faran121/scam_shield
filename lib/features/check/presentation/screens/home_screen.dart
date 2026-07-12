@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/router.dart';
 import '../../../../app/theme.dart';
 import '../../../../core/widgets/section_card.dart';
+import '../../domain/entities/check_input.dart';
 import '../controllers/check_controller.dart';
 import 'verdict_screen.dart';
 
@@ -30,9 +31,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(checkControllerProvider);
+    final checkState = state.value;
 
     ref.listen(checkControllerProvider, (previous, next) {
-      if (next.hasValue && next.value != null) context.go(AppRoutes.verdict);
+      if (next.hasValue && next.value?.currentCheck != null) {
+        context.go(AppRoutes.verdict);
+      }
     });
 
     return Scaffold(
@@ -56,7 +60,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           padding: const EdgeInsets.all(AppSpacing.md),
           children: [
             Text(
-              'Check anything suspicious',
+              'Check something suspicious',
               style: Theme.of(
                 context,
               ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w900),
@@ -71,6 +75,35 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  SegmentedButton<CheckInputType>(
+                    segments: const [
+                      ButtonSegment(
+                        value: CheckInputType.text,
+                        icon: Icon(Icons.chat_bubble_outline),
+                        label: Text('Text'),
+                      ),
+                      ButtonSegment(
+                        value: CheckInputType.link,
+                        icon: Icon(Icons.link),
+                        label: Text('Link'),
+                      ),
+                      ButtonSegment(
+                        value: CheckInputType.phoneNumber,
+                        icon: Icon(Icons.phone_outlined),
+                        label: Text('Phone'),
+                      ),
+                      ButtonSegment(
+                        value: CheckInputType.callLog,
+                        icon: Icon(Icons.record_voice_over_outlined),
+                        label: Text('Call'),
+                      ),
+                    ],
+                    selected: {checkState?.inputType ?? CheckInputType.text},
+                    onSelectionChanged: (selection) => ref
+                        .read(checkControllerProvider.notifier)
+                        .selectInputType(selection.first),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
                   TextField(
                     controller: _controller,
                     minLines: 5,
@@ -96,6 +129,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         : const Icon(Icons.shield_outlined),
                     label: Text(state.isLoading ? 'Checking...' : 'Check now'),
                   ),
+                  if (state.hasError) ...[
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      'Could not analyze that. Please try again.',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -107,14 +149,33 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 _QuickAction(
                   icon: Icons.link,
                   label: 'Check link',
-                  onTap: () =>
-                      _controller.text = 'https://bank-secure-login.example',
+                  onTap: () {
+                    ref
+                        .read(checkControllerProvider.notifier)
+                        .selectInputType(CheckInputType.link);
+                    _controller.text = 'https://bank-secure-login.example';
+                  },
                 ),
                 _QuickAction(
                   icon: Icons.phone_callback_outlined,
                   label: 'Log a call',
-                  onTap: () => _controller.text =
-                      'Caller said my grandson was in trouble and needed a wire transfer urgently.',
+                  onTap: () {
+                    ref
+                        .read(checkControllerProvider.notifier)
+                        .selectInputType(CheckInputType.callLog);
+                    _controller.text =
+                        'Caller said my grandson was in trouble and needed a wire transfer urgently.';
+                  },
+                ),
+                _QuickAction(
+                  icon: Icons.pin_outlined,
+                  label: 'Check phone',
+                  onTap: () {
+                    ref
+                        .read(checkControllerProvider.notifier)
+                        .selectInputType(CheckInputType.phoneNumber);
+                    _controller.text = '+1 555 010 0000';
+                  },
                 ),
                 _QuickAction(
                   icon: Icons.family_restroom,

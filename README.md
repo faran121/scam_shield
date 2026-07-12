@@ -25,3 +25,10 @@ flutter test
 The detection core now uses a pure Dart `CalibrateScamVerdict` use case, exercised against every row in `seed/mock_scam_examples.json`. The mock repository remains the provider default so tests and local development stay offline.
 
 The Supabase Edge Function scaffold lives at `supabase/functions/analyze-content/index.ts`. It reads `ANTHROPIC_API_KEY` only from Edge Function environment variables, validates Claude JSON, retries once on malformed output, and degrades to a cautious `suspicious` verdict instead of failing open.
+
+## Phases 2-5
+
+- Phase 2: Home, Verdict, recent checks, loading/error states, and readable scam guidance now work against the detection core.
+- Phase 3: Link, phone, and call-log paths are wired through mock reputation signals and matching Edge Function stubs.
+- Phase 4: Report drafting is review-first and copy-only; the app never auto-sends anything.
+- Phase 5: Guardian invitations, consent acceptance, summary/detail sharing, alerts, and dashboard state are mock-backed and privacy-scoped.
