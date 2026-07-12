@@ -19,3 +19,9 @@ dart format .
 flutter analyze
 flutter test
 ```
+
+## Phase 1
+
+The detection core now uses a pure Dart `CalibrateScamVerdict` use case, exercised against every row in `seed/mock_scam_examples.json`. The mock repository remains the provider default so tests and local development stay offline.
+
+The Supabase Edge Function scaffold lives at `supabase/functions/analyze-content/index.ts`. It reads `ANTHROPIC_API_KEY` only from Edge Function environment variables, validates Claude JSON, retries once on malformed output, and degrades to a cautious `suspicious` verdict instead of failing open.

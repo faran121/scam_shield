@@ -17,6 +17,21 @@ class ScamVerdictDto {
   final List<String> recommendedActions;
   final String explanation;
 
+  factory ScamVerdictDto.fromEntity(ScamVerdict verdict) {
+    return ScamVerdictDto(
+      verdict: switch (verdict.level) {
+        VerdictLevel.safe => 'safe',
+        VerdictLevel.suspicious => 'suspicious',
+        VerdictLevel.likelyScam => 'likely_scam',
+      },
+      confidence: verdict.confidence,
+      redFlags: verdict.redFlags,
+      recommendedActions: verdict.recommendedActions,
+      explanation: verdict.explanation,
+      scamType: verdict.scamType,
+    );
+  }
+
   ScamVerdict toEntity() {
     final level = switch (verdict) {
       'safe' => VerdictLevel.safe,

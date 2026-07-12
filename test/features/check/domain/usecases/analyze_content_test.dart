@@ -17,10 +17,13 @@ void main() {
     );
 
     expect(result.isRight(), isTrue);
-    result.fold(
-      (_) => fail('expected a verdict'),
-      (verdict) => expect(verdict.level, VerdictLevel.likelyScam),
-    );
+    result.fold((_) => fail('expected a verdict'), (verdict) {
+      expect(verdict.level, VerdictLevel.likelyScam);
+      expect(
+        verdict.recommendedActions.join(' ').toLowerCase(),
+        contains('do not'),
+      );
+    });
   });
 
   test('does not confidently mark benign-looking alerts safe', () async {
@@ -34,9 +37,9 @@ void main() {
       ),
     );
 
-    result.fold(
-      (_) => fail('expected a verdict'),
-      (verdict) => expect(verdict.level, VerdictLevel.suspicious),
-    );
+    result.fold((_) => fail('expected a verdict'), (verdict) {
+      expect(verdict.level, VerdictLevel.suspicious);
+      expect(verdict.confidence, lessThan(0.75));
+    });
   });
 }

@@ -19,7 +19,7 @@ class MockCheckRepository implements CheckRepository {
 
   @override
   Future<Either<Failure, ScamVerdict>> analyze(CheckInput input) async {
-    final verdict = await _dataSource.analyze(input.content);
+    final verdict = await _dataSource.analyze(input);
     final entity = verdict.toEntity();
     _history.insert(0, entity);
     return Right(entity);
