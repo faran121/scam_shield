@@ -67,11 +67,19 @@ class ScreenHero extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: cs.primaryContainer.withAlpha(
-          cs.brightness == Brightness.dark ? 70 : 150,
-        ),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: cs.primary.withAlpha(80)),
+        color: cs.brightness == Brightness.light
+            ? const Color(0xFFFFE4D4)
+            : const Color(0xFF2A1A13),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: cs.primary.withAlpha(130), width: 1.35),
+        boxShadow: [
+          if (cs.brightness == Brightness.light)
+            BoxShadow(
+              color: const Color(0xFF8D4A2F).withAlpha(24),
+              blurRadius: 26,
+              offset: const Offset(0, 12),
+            ),
+        ],
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
@@ -81,7 +89,7 @@ class ScreenHero extends StatelessWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 color: cs.primary,
-                borderRadius: BorderRadius.circular(AppRadius.md),
+                borderRadius: BorderRadius.circular(AppRadius.lg),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(AppSpacing.sm),
@@ -135,8 +143,8 @@ class StatusPill extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: resolved.withAlpha(cs.brightness == Brightness.dark ? 42 : 24),
-        border: Border.all(color: resolved.withAlpha(150)),
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: resolved.withAlpha(170), width: 1.15),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(
@@ -181,14 +189,16 @@ class IconTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Material(
-      color: cs.surfaceContainerLowest,
+      color: cs.brightness == Brightness.light
+          ? const Color(0xFFFFFCF8)
+          : cs.surfaceContainerLow,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        side: BorderSide(color: cs.outlineVariant),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        side: BorderSide(color: cs.outlineVariant, width: 1.25),
       ),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderRadius: BorderRadius.circular(AppRadius.lg),
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.md),
           child: Row(

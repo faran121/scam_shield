@@ -32,8 +32,16 @@ class VerdictBanner extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: color.withAlpha(cs.brightness == Brightness.dark ? 55 : 34),
-        borderRadius: BorderRadius.circular(AppRadius.lg),
-        border: Border.all(color: color.withAlpha(170)),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.all(color: color.withAlpha(185), width: 1.35),
+        boxShadow: [
+          if (cs.brightness == Brightness.light)
+            BoxShadow(
+              color: color.withAlpha(22),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+        ],
       ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.lg),
@@ -45,7 +53,7 @@ class VerdictBanner extends StatelessWidget {
                 DecoratedBox(
                   decoration: BoxDecoration(
                     color: color,
-                    borderRadius: BorderRadius.circular(AppRadius.md),
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.all(AppSpacing.sm),

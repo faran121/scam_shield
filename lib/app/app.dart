@@ -26,14 +26,18 @@ class ScamShieldApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) {
         final mediaQuery = MediaQuery.of(context);
+        final cs = Theme.of(context).colorScheme;
         return MediaQuery(
           data: mediaQuery.copyWith(
             textScaler: largeText
                 ? const TextScaler.linear(1.16)
                 : mediaQuery.textScaler,
           ),
-          child: ColoredBox(
-            color: Theme.of(context).colorScheme.surface,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: cs.surface,
+              border: Border(top: BorderSide(color: cs.outlineVariant)),
+            ),
             child: child ?? const SizedBox.shrink(),
           ),
         );
