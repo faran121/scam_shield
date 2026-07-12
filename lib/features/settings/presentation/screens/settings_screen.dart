@@ -39,6 +39,20 @@ class SettingsScreen extends ConsumerWidget {
             title: Text('Delete check history'),
             subtitle: Text('Wired in Phase 8 with backend deletion.'),
           ),
+          ListTile(
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: const Text('Subscription'),
+            subtitle: const Text('Free, Pro, and Family plan controls.'),
+            onTap: () => context.go(AppRoutes.paywall),
+          ),
+          ListTile(
+            leading: const Icon(Icons.campaign_outlined),
+            title: const Text('Awareness feed'),
+            subtitle: const Text(
+              'Trending scam patterns from aggregated reports.',
+            ),
+            onTap: () => context.go(AppRoutes.awareness),
+          ),
         ],
       ),
     );

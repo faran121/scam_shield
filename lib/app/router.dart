@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 
 import '../features/check/presentation/screens/home_screen.dart';
 import '../features/check/presentation/screens/verdict_screen.dart';
+import '../features/community/presentation/screens/awareness_feed_screen.dart';
 import '../features/guardian/presentation/screens/guardian_screen.dart';
 import '../features/onboarding/presentation/screens/onboarding_screen.dart';
+import '../features/paywall/presentation/screens/paywall_screen.dart';
 import '../features/protection/presentation/screens/protection_status_screen.dart';
 import '../features/reports/presentation/screens/report_review_screen.dart';
 import '../features/settings/presentation/screens/settings_screen.dart';
@@ -16,6 +18,8 @@ abstract final class AppRoutes {
   static const report = '/report';
   static const guardian = '/guardian';
   static const protection = '/protection';
+  static const awareness = '/awareness';
+  static const paywall = '/paywall';
   static const settings = '/settings';
 }
 
@@ -46,6 +50,14 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.protection,
         builder: (context, state) => const ProtectionStatusScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.awareness,
+        builder: (context, state) => const AwarenessFeedScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.paywall,
+        builder: (context, state) => const PaywallScreen(),
       ),
       GoRoute(
         path: AppRoutes.settings,

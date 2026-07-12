@@ -44,6 +44,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         title: const Text('Scam Shield'),
         actions: [
           IconButton(
+            tooltip: 'Awareness feed',
+            onPressed: () => context.go(AppRoutes.awareness),
+            icon: const Icon(Icons.campaign_outlined),
+          ),
+          IconButton(
             tooltip: 'Protection status',
             onPressed: () => context.go(AppRoutes.protection),
             icon: const Icon(Icons.verified_user_outlined),

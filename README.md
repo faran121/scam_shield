@@ -32,3 +32,8 @@ The Supabase Edge Function scaffold lives at `supabase/functions/analyze-content
 - Phase 3: Link, phone, and call-log paths are wired through mock reputation signals and matching Edge Function stubs.
 - Phase 4: Report drafting is review-first and copy-only; the app never auto-sends anything.
 - Phase 5: Guardian invitations, consent acceptance, summary/detail sharing, alerts, and dashboard state are mock-backed and privacy-scoped.
+
+## Phases 6-7
+
+- Phase 6: Protection status now has interactive setup state, Android SMS/call-screening stubs, and iOS SMS Filter / Call Directory source scaffolds. See `docs/platform-protection.md`.
+- Phase 7: Community awareness feed, anonymized mock reports, and Free/Pro/Family monetization plumbing are mock-backed. Live RevenueCat keys are not stored in the app.
