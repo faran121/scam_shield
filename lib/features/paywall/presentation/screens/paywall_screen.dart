@@ -24,51 +24,53 @@ class PaywallScreen extends ConsumerWidget {
           icon: const Icon(Icons.arrow_back),
         ),
       ),
-      body: state.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) =>
-            const Center(child: Text('Could not load subscriptions.')),
-        data: (data) => ListView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.sm,
-            AppSpacing.md,
-            AppSpacing.xl,
-          ),
-          children: [
-            const ScreenHero(
-              icon: Icons.workspace_premium_outlined,
-              title: 'Protection plans',
-              body:
-                  'Manual checks stay free. Upgrade for automatic protection and family coverage.',
+      body: PremiumBackground(
+        child: state.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (_, _) =>
+              const Center(child: Text('Could not load subscriptions.')),
+          data: (data) => ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              AppSpacing.sm,
+              AppSpacing.md,
+              AppSpacing.xl,
             ),
-            const SizedBox(height: AppSpacing.lg),
-            for (final tier in SubscriptionTier.values)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                child: _TierCard(
-                  tier: tier,
-                  selected: data.tier == tier,
-                  onPressed: tier == SubscriptionTier.free
-                      ? null
-                      : () => ref
-                            .read(paywallControllerProvider.notifier)
-                            .purchase(tier),
+            children: [
+              const ScreenHero(
+                icon: Icons.workspace_premium_outlined,
+                title: 'Protection plans',
+                body:
+                    'Manual checks stay free. Upgrade for automatic protection and family coverage.',
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              for (final tier in SubscriptionTier.values)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                  child: _TierCard(
+                    tier: tier,
+                    selected: data.tier == tier,
+                    onPressed: tier == SubscriptionTier.free
+                        ? null
+                        : () => ref
+                              .read(paywallControllerProvider.notifier)
+                              .purchase(tier),
+                  ),
                 ),
+              OutlinedButton.icon(
+                onPressed: () =>
+                    ref.read(paywallControllerProvider.notifier).restore(),
+                icon: const Icon(Icons.restore),
+                label: const Text('Restore purchases'),
               ),
-            OutlinedButton.icon(
-              onPressed: () =>
-                  ref.read(paywallControllerProvider.notifier).restore(),
-              icon: const Icon(Icons.restore),
-              label: const Text('Restore purchases'),
-            ),
-            if (data.b2bHooksEnabled) ...[
-              const SizedBox(height: AppSpacing.md),
-              const SectionCard(
-                child: Text('Institutional protection hooks are enabled.'),
-              ),
+              if (data.b2bHooksEnabled) ...[
+                const SizedBox(height: AppSpacing.md),
+                const SectionCard(
+                  child: Text('Institutional protection hooks are enabled.'),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

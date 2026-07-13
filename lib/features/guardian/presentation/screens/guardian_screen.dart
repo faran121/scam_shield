@@ -41,79 +41,86 @@ class _GuardianScreenState extends ConsumerState<GuardianScreen> {
           icon: const Icon(Icons.arrow_back),
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.md,
-          AppSpacing.sm,
-          AppSpacing.md,
-          AppSpacing.xl,
-        ),
-        children: [
-          const ScreenHero(
-            icon: Icons.family_restroom,
-            title: 'Family Guardian',
-            body:
-                'Set up consent-based alerts for someone you protect. By default, guardians see summary-only safety alerts.',
+      body: PremiumBackground(
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.md,
+            AppSpacing.xl,
           ),
-          const SizedBox(height: AppSpacing.lg),
-          SectionCard(
-            padding: const EdgeInsets.all(AppSpacing.lg),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TextField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Protected person',
-                  ),
-                ),
-                SwitchListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: const Text('Allow guardian to see details'),
-                  subtitle: const Text('Otherwise alerts are summary-only.'),
-                  value: _detailSharing,
-                  onChanged: (value) => setState(() => _detailSharing = value),
-                ),
-                FilledButton.icon(
-                  onPressed: guardianState.isLoading
-                      ? null
-                      : () => ref
-                            .read(guardianControllerProvider.notifier)
-                            .createInvitation(_nameController.text),
-                  icon: const Icon(Icons.link),
-                  label: const Text('Create invite'),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                OutlinedButton.icon(
-                  onPressed:
-                      (data?.links.isEmpty ?? true) || guardianState.isLoading
-                      ? null
-                      : () => ref
-                            .read(guardianControllerProvider.notifier)
-                            .acceptLatest(detailSharingEnabled: _detailSharing),
-                  icon: const Icon(Icons.verified_user_outlined),
-                  label: const Text('Accept with consent'),
-                ),
-              ],
+          children: [
+            const ScreenHero(
+              icon: Icons.family_restroom,
+              title: 'Family Guardian',
+              body:
+                  'Set up consent-based alerts for someone you protect. By default, guardians see summary-only safety alerts.',
             ),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _LinksPanel(links: data?.links ?? const []),
-          const SizedBox(height: AppSpacing.md),
-          FilledButton.icon(
-            onPressed:
-                data?.links.any((l) => l.status == GuardianLinkStatus.active) ??
-                    false
-                ? () => ref
-                      .read(guardianControllerProvider.notifier)
-                      .simulateAlert()
-                : null,
-            icon: const Icon(Icons.notifications_active_outlined),
-            label: const Text('Simulate suspicious alert'),
-          ),
-          const SizedBox(height: AppSpacing.md),
-          _AlertsPanel(alerts: data?.alerts ?? const []),
-        ],
+            const SizedBox(height: AppSpacing.lg),
+            SectionCard(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    controller: _nameController,
+                    decoration: const InputDecoration(
+                      labelText: 'Protected person',
+                    ),
+                  ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Allow guardian to see details'),
+                    subtitle: const Text('Otherwise alerts are summary-only.'),
+                    value: _detailSharing,
+                    onChanged: (value) =>
+                        setState(() => _detailSharing = value),
+                  ),
+                  FilledButton.icon(
+                    onPressed: guardianState.isLoading
+                        ? null
+                        : () => ref
+                              .read(guardianControllerProvider.notifier)
+                              .createInvitation(_nameController.text),
+                    icon: const Icon(Icons.link),
+                    label: const Text('Create invite'),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  OutlinedButton.icon(
+                    onPressed:
+                        (data?.links.isEmpty ?? true) || guardianState.isLoading
+                        ? null
+                        : () => ref
+                              .read(guardianControllerProvider.notifier)
+                              .acceptLatest(
+                                detailSharingEnabled: _detailSharing,
+                              ),
+                    icon: const Icon(Icons.verified_user_outlined),
+                    label: const Text('Accept with consent'),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _LinksPanel(links: data?.links ?? const []),
+            const SizedBox(height: AppSpacing.md),
+            FilledButton.icon(
+              onPressed:
+                  data?.links.any(
+                        (l) => l.status == GuardianLinkStatus.active,
+                      ) ??
+                      false
+                  ? () => ref
+                        .read(guardianControllerProvider.notifier)
+                        .simulateAlert()
+                  : null,
+              icon: const Icon(Icons.notifications_active_outlined),
+              label: const Text('Simulate suspicious alert'),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            _AlertsPanel(alerts: data?.alerts ?? const []),
+          ],
+        ),
       ),
     );
   }

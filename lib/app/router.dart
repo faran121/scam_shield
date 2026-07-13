@@ -25,7 +25,7 @@ abstract final class AppRoutes {
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
-    initialLocation: AppRoutes.onboarding,
+    initialLocation: AppRoutes.home,
     routes: [
       GoRoute(
         path: AppRoutes.onboarding,

@@ -30,84 +30,86 @@ class VerdictScreen extends ConsumerWidget {
           icon: const Icon(Icons.arrow_back),
         ),
       ),
-      body: verdict == null
-          ? const _EmptyVerdict()
-          : ListView(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                AppSpacing.xl,
-              ),
-              children: [
-                VerdictBanner(verdict: verdict),
-                const SizedBox(height: AppSpacing.md),
-                _InputSummary(record: record!),
-                if (record.reputationSignals.isNotEmpty) ...[
+      body: PremiumBackground(
+        child: verdict == null
+            ? const _EmptyVerdict()
+            : ListView(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  AppSpacing.xl,
+                ),
+                children: [
+                  VerdictBanner(verdict: verdict),
                   const SizedBox(height: AppSpacing.md),
-                  _ReputationPanel(signals: record.reputationSignals),
-                ],
-                const SizedBox(height: AppSpacing.md),
-                if (verdict.scamType != null)
+                  _InputSummary(record: record!),
+                  if (record.reputationSignals.isNotEmpty) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    _ReputationPanel(signals: record.reputationSignals),
+                  ],
+                  const SizedBox(height: AppSpacing.md),
+                  if (verdict.scamType != null)
+                    SectionCard(
+                      child: _DetailBlock(
+                        title: 'Scam type',
+                        children: [
+                          StatusPill(
+                            icon: Icons.category_outlined,
+                            label: verdict.scamType!,
+                          ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: AppSpacing.md),
                   SectionCard(
                     child: _DetailBlock(
-                      title: 'Scam type',
+                      title: 'Why it was flagged',
                       children: [
-                        StatusPill(
-                          icon: Icons.category_outlined,
-                          label: verdict.scamType!,
-                        ),
+                        for (final flag in verdict.redFlags) _Bullet(flag),
                       ],
                     ),
                   ),
-                const SizedBox(height: AppSpacing.md),
-                SectionCard(
-                  child: _DetailBlock(
-                    title: 'Why it was flagged',
+                  const SizedBox(height: AppSpacing.md),
+                  SectionCard(
+                    child: _DetailBlock(
+                      title: 'What to do next',
+                      children: [
+                        for (final action in verdict.recommendedActions)
+                          _Bullet(action),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    AppConstants.guidanceDisclaimer,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  Row(
                     children: [
-                      for (final flag in verdict.redFlags) _Bullet(flag),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () => context.go(AppRoutes.home),
+                          icon: const Icon(Icons.add_circle_outline),
+                          label: const Text('New check'),
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: verdict.level == VerdictLevel.likelyScam
+                              ? () => context.go(AppRoutes.report)
+                              : null,
+                          icon: const Icon(Icons.description_outlined),
+                          label: const Text('Draft report'),
+                        ),
+                      ),
                     ],
                   ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                SectionCard(
-                  child: _DetailBlock(
-                    title: 'What to do next',
-                    children: [
-                      for (final action in verdict.recommendedActions)
-                        _Bullet(action),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Text(
-                  AppConstants.guidanceDisclaimer,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                const SizedBox(height: AppSpacing.lg),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => context.go(AppRoutes.home),
-                        icon: const Icon(Icons.add_circle_outline),
-                        label: const Text('New check'),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: FilledButton.icon(
-                        onPressed: verdict.level == VerdictLevel.likelyScam
-                            ? () => context.go(AppRoutes.report)
-                            : null,
-                        icon: const Icon(Icons.description_outlined),
-                        label: const Text('Draft report'),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+                ],
+              ),
+      ),
     );
   }
 }

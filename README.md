@@ -1,17 +1,75 @@
 # Scam Shield
 
-Phase 0 Flutter scaffold for Scam Shield.
+Scam Shield is a Flutter safety app for checking suspicious texts, links,
+phone numbers, and call notes before the user acts. It is built with a
+feature-first clean architecture, mock-first local repositories, Supabase Edge
+Function boundaries for server-only secrets, and premium iOS-inspired UI
+surfaces.
 
-The project has read and carries `docs/flutter-app-coding-standards.md`. Phase 0 applies the standards sections for:
+The app now opens directly to the safety check console so the first screen is
+usable, not a marketing page.
 
-- feature-first layered architecture with pure Dart domain entities and use cases;
-- mock-first provider defaults;
-- Riverpod, go_router, Dio, Supabase, RevenueCat, Firebase, and notification dependencies;
-- security boundaries that keep Claude and reputation provider secrets out of the app;
-- theme-token based UI with large text and high-contrast hooks;
-- Supabase schema and RLS for profiles, checks, reports, guardian links, community reports, and protection status.
+## Current Experience
 
-Run:
+- Premium warm visual system with large Apple-style radii, soft gradients,
+  glowing outlines, glassy cards, and high-contrast/large-text hooks.
+- Compact check-type chips for Text, Link, Screenshot, Phone, and Call inputs.
+- Smaller fast paths for common checks instead of oversized dashboard tiles.
+- Plain-language verdicts with confidence, red flags, reputation signals, and
+  next steps.
+- Review-first report drafting that the user edits and copies manually.
+- Consent-scoped Family Guardian invitations, links, alerts, and dashboard
+  state.
+- Protection status screen for platform capabilities and setup state.
+- Community awareness feed for anonymized scam-pattern education.
+- Free, Pro, and Family monetization plumbing through a mock RevenueCat service.
+
+## Architecture
+
+```text
+lib/
+  app/                  # router, providers, theme
+  core/                 # constants, errors, network, shared widgets
+  services/             # auth, analytics, billing, notifications, config, crash
+  features/
+    check/              # detection input, verdicts, recent checks
+    reports/            # editable report drafts
+    guardian/           # family consent and alert flows
+    protection/         # platform capability setup
+    community/          # awareness feed and mock reports
+    paywall/            # subscription state
+    settings/           # accessibility, privacy, and app controls
+```
+
+Domain entities and use cases stay pure Dart. Presentation depends on domain
+through Riverpod controllers. Data repositories are mock-first for local
+development and tests.
+
+## Security Boundary
+
+Client-side code must not contain live Claude, reputation-provider, Supabase
+service-role, RevenueCat, or signing secrets.
+
+Server-only work is scaffolded under `supabase/functions/`:
+
+- `analyze-content`
+- `check-link-reputation`
+- `check-phone-reputation`
+- `draft-report`
+- `notify-guardian`
+
+Run `bash scripts/security_audit.sh` before release-oriented work.
+
+## Platform Protection
+
+See `docs/platform-protection.md` for the honest OS capability boundaries.
+
+- Android SMS and call-screening classes are scaffolded but disabled by default.
+- iOS SMS Filter and Call Directory source folders exist, but release wiring
+  still requires targets, entitlements, App Groups, provisioning, and synced
+  data flows.
+
+## Development
 
 ```bash
 flutter pub get
@@ -22,27 +80,34 @@ flutter build apk --debug
 bash scripts/security_audit.sh
 ```
 
-## Phase 1
+For iOS simulator work on this Mac, use the full Xcode developer path:
 
-The detection core now uses a pure Dart `CalibrateScamVerdict` use case, exercised against every row in `seed/mock_scam_examples.json`. The mock repository remains the provider default so tests and local development stay offline.
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer \
+  /Users/maliks/Flutter/flutter/bin/flutter run \
+  -d 15E7F8FE-45DE-4DEB-ABB6-8F524E09B378
+```
 
-The Supabase Edge Function scaffold lives at `supabase/functions/analyze-content/index.ts`. It reads `ANTHROPIC_API_KEY` only from Edge Function environment variables, validates Claude JSON, retries once on malformed output, and degrades to a cautious `suspicious` verdict instead of failing open.
+The current verified simulator target is iPhone 17 Pro.
 
-## Phases 2-5
+## Verification Status
 
-- Phase 2: Home, Verdict, recent checks, loading/error states, and readable scam guidance now work against the detection core.
-- Phase 3: Link, phone, and call-log paths are wired through mock reputation signals and matching Edge Function stubs.
-- Phase 4: Report drafting is review-first and copy-only; the app never auto-sends anything.
-- Phase 5: Guardian invitations, consent acceptance, summary/detail sharing, alerts, and dashboard state are mock-backed and privacy-scoped.
+Latest local checks:
 
-## Phases 6-7
+- `flutter analyze`
+- `flutter test`
+- `flutter test integration_test/app_smoke_test.dart -d iPhone 17 Pro`
+- iPhone 17 Pro simulator launch
 
-- Phase 6: Protection status now has interactive setup state, Android SMS/call-screening stubs, and iOS SMS Filter / Call Directory source scaffolds. See `docs/platform-protection.md`.
-- Phase 7: Community awareness feed, anonymized mock reports, and Free/Pro/Family monetization plumbing are mock-backed. Live RevenueCat keys are not stored in the app.
+## Project Phases
 
-## Phase 8
-
-- Check history deletion is wired through the clean architecture layers.
-- Large-text and high-contrast settings now affect app rendering.
-- CI runs format, analyze, tests, Android debug build, and the local security audit.
-- `scripts/security_audit.sh` checks that server-only secret markers do not appear in client-side source and runs gitleaks/osv/actionlint when available.
+- Phase 0: Flutter scaffold, dependencies, clean architecture, Supabase schema,
+  CI, and security-audit baseline.
+- Phase 1: Calibrated pure-Dart detection core and Claude Edge Function
+  boundary.
+- Phases 2-5: Home, verdicts, reputation checks, report drafting, and Guardian
+  flows.
+- Phases 6-7: Platform protection scaffolds, community awareness, and
+  monetization plumbing.
+- Phase 8: Hardening, deletion, accessibility settings, CI checks, and premium
+  UI/UX revamp.
